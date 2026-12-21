@@ -58,6 +58,12 @@ more direct scale-adjusted descriptive comparison.
   **48** recorded tap-in transactions.
 
 The trend is descriptive; it does not establish a cause for daily differences.
+Targeted validation confirmed that April 1 and 2 each have only about 50
+cleaned raw rows and 43–51 active corridors. This is consistent with partial
+or incomplete extraction coverage, but the data does not contain an extraction
+log or operational explanation. April 13–14 have 221 active corridors and
+roughly 9,700 transactions each, but no event or service-change evidence is
+available to explain the increase.
 
 ### F. Limited corridor coverage
 
@@ -129,8 +135,12 @@ Likely useful features for an initial pooled experiment include:
 - `direction`
 - lag and rolling features, with the temporal limitation identified in M2.1
 
-The lag features should not be described as exact calendar-time features until
-timestamp-based implementations are added.
+M2.1 inspected the implementation and verified it against exact timestamps.
+The features are implemented with row-based shifts, but every one of the
+11,194 model-ready rows matches the exact 1-hour, 24-hour, or preceding
+1/2/3-calendar-hour values. A timestamp-based implementation would make the
+pipeline more robust to future gaps, but M3's previous wording should not imply
+that the existing model-ready features were not exact.
 
 ## Initial pooled-model suitability
 
@@ -149,7 +159,9 @@ below the selected coverage threshold.
 
 - `passenger_count` measures tap-in transactions, not bus occupancy.
 - Missing hourly observations remain unknown rather than proven zero.
-- The exact lag implementation is row-based, not timestamp-based.
+- The existing lag implementation is row-based; exact-calendar matches were
+  confirmed for all current model-ready rows, but timestamp-based shifts would
+  be more robust to future gaps.
 - Descriptive totals can reflect number of active corridor-direction groups.
 - Only April 2023 is available.
 - EDA cannot establish causal relationships.

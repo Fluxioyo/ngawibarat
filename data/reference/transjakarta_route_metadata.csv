@@ -1,0 +1,222 @@
+route_code,route_name,metadata_source,metadata_status,record_type
+1,Blok M - Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+10,Tanjung Priok - PGC 2,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+10A,Rusun Marunda - Tanjung Priok,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+10B,Rusun Cipinang Besar Selatan - Penas Kalimalang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+10D,Kampung Rambutan - Tanjung Priok,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+10H,Tanjung Priok - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+10K,Tanjung Priok - Senen via Taman BMW,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11,Pulo Gebang - Matraman,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11B,Rusun Rawa Bebek - Penggilingan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11C,Rusun Pinus Elok - Rusun Pulo Gebang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11D,Pulo Gebang - Pulo Gadung 2 via PIK,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11K,Rusun Komarudin - Penggilingan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11M,Rusun Rawa Bebek - Bukit Duri,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11N,Rusun Cipinang Muara - Jatinegara,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11P,Rusun Pondok Bambu - Walikota Jakarta Timur,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+11Q,Kampung Melayu - Pulo Gebang via BKT,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+12,Tanjung Priok - Pluit,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+12A,Pelabuhan Kaliadem - Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+12B,Pluit - Senen,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+12C,Rusun Waduk Pluit - Penjaringan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+12F,Rusun Marunda - Rusun Waduk Pluit,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+12H,Rusun Penjaringan - Penjaringan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+12P,St. LRT Pegangsaan Dua - JIS,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+13,Ciledug - Tendean,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+13B,Puri Beta - Pancoran Barat,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+13C,Puri Beta - Dukuh Atas,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+13D,Puri Beta - Ragunan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+14,Jakarta International Stadium - Senen,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1A,Pantai Maju - Balai Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1B,Stasiun Palmerah - Tosari,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1C,Pesanggrahan - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1E,Pondok Labu - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1F,Stasiun Palmerah - Bundaran Senayan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1H,Tanah Abang - Stasiun Gondangdia,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1K,Cibubur Junction - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1M,Meruya - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1N,Tanah Abang - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1P,Senen - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1Q,Rempoa - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1R,Senen - Tanah Abang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+1T,Cibubur - Balai Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+2,Pulo Gadung - Monas,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+2A,Pulo Gadung - Rawa Buaya via Balai Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+2B,Harapan Indah - ASMI,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+2E,Rusun Rawa Bebek - Kodamar,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+2F,Rusun Cakung Barat - Pulo Gadung,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+2H,Rusun Jati Rawasari - Senen,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+2P,Gondangdia - Senen,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+2Q,Gondangdia - Balai Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+3,Kalideres - Bundaran HI via Veteran,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+3A,Rusun Pesakih - Kalideres,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+3B,Rusun Flamboyan - Cengkareng,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+3C,Rusun Kapuk Muara - Penjaringan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+3E,Puri Kembangan - Sentraland Cengkareng,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+3F,Kalideres - Gelora Bung Karno,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+3H,Jelambar - Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+4,Pulo Gadung 2 - Tosari,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+4B,Stasiun Manggarai - UI,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+4C,TU Gas - Bundaran Senayan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+4D,Pulo Gadung 2 - Kuningan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+4E,Rusun Jatinegara Kaum - Pulo Gadung,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+4F,Pinang Ranti - Pulo Gadung,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+5,Matraman Baru - Ancol,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+5B,Stasiun Tebet - BNN,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+5C,PGC - Juanda,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+5D,PGC 1 - Ancol,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+5F,Kampung Melayu - Tanah Abang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+5M,Kampung Melayu - Tanah Abang via Cikini,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+5N,Kampung Melayu - Ragunan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6,Ragunan - Dukuh Atas 2,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6A,Ragunan - MH Thamrin via Kuningan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6B,Ragunan - MH Thamrin via Semanggi,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6C,Stasiun Tebet - Karet via Patra Kuningan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6D,Stasiun Tebet - Karet via Underpass,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6H,Senen - Lebak Bulus,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6M,Stasiun Manggarai - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6N,Ragunan - Blok M via Kemang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6P,Cibubur - Kuningan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6Q,Dukuh Atas - Casablanca via Epicentrum Raya,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6T,Pasar Minggu - Velbak,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6U,Blok M - Pasar Minggu,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+6V,Ragunan - Gelora Bung Karno,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7,Kampung Rambutan - Bidara Cina,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7A,Kampung Rambutan - Lebak Bulus,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7B,Kampung Rambutan - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7C,Cibubur - BKN,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7D,Pancoran - Kampung Rambutan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7E,Kampung Rambutan - Ragunan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7F,Kampung Rambutan - Juanda via Pasar Baru,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7P,Pondok Kelapa - BKN,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+7Q,Blok M - PGC,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+8,Lebak Bulus - Pasar Baru via Tomang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+8A,Jelambar - Juanda,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+8C,Kebayoran Lama - Tanah Abang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+8D,Joglo - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+8E,Bintaro - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+8K,Batusari - Grogol,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+8M,S. Parman - Tanah Abang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+9,Pinang Ranti - Pluit,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+9A,PGC 2 - Grogol 2,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+9C,Pinang Ranti - Bundaran Senayan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+9D,Pasar Minggu - Tanah Abang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+9E,Kebayoran Lama - Jelambar,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+9F,Rusun Tambora - Pluit,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+9H,Blok M - Universitas Indonesia,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+9N,Pinang Ranti - Pramuka,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+B11,Summarecon Bekasi - BNN,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+B13,Bekasi Barat - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+B14,Bekasi Barat - Kuningan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+B21,Bekasi Timur - Cawang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+BW9,Monas - Pantai Indah Kapuk,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+D11,Depok - BKN,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+D21,Universitas Indonesia - Lebak Bulus,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+D31,Cinere - Kuningan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+D32,Cinere - Bundaran Senayan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.01,Tanjung Priok - Plumpang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.02,Kampung Melayu - Duren Sawit,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.03,Lebak Bulus - Andara,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.04,Grogol - Tubagus Angke,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.05,Semper - Rorotan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.06,Kampung Rambutan - Pondok Gede,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.07,Tanah Abang - Grogol via Tawakal,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.08,Roxy - Benhil,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.10,Tanah Abang - Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.106,Terminal Kampung Melayu - Terminal Klender,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.11,Tanah Abang - Kebayoran Lama,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.110A,Rusun Marunda - Terminal Terpadu Pulo Gebang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.112,Terminal Tanah Merah - Pulo Gadung,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.113,Rusun Sindang Koja - Kp. Sawah,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.115,Term. Tj. Priok - Pegangsaan II IGI,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.117,Tanjung Priok - Tanah Merdeka,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.118,Taman Waduk Papanggo - Kota Tua,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.12,Tanah Abang - Kebayoran Lama via Pos Pengumben,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.120,JIS - Terminal Muara Angke,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.13,Tanah Abang - Jembatan Lima,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.14,Tanah Abang - Meruya,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.15,Bulak Turi - Tanjung Priok,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.16,Cililitan - Condet,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.17,Senen - Pulo Gadung,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.18,Kalibata - Kuningan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.19,Pinang Ranti - Kampung Rambutan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.20,Cawang UKI - Lubang Buaya,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.21,Cililitan - Dwikora,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.22,Dwikora - Penas Kalimalang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.23,Senen - Pisangan Baru,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.24,Senen - Pulo Gadung via Kelapa Gading,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.25,Kp. Rambutan - Kalisari,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.26,Rawamangun - Duren Sawit,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.27,Pulo Gebang - Rorotan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.28,Kp. Rambutan - Taman Wiladatika,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.29,Tanjung Priok - Sukapura,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.30,Grogol - Meruya via Roxy,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.31,Blok M - Andara,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.32,Lebak Bulus - Petukangan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.33,Pulo Gadung - Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.34,Rawamangun - Klender,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.35,Pangkalan Jati - Rawamangun,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.36,Cilangkap - Cililitan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.37,Cililitan - Condet via Kayu Manis,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.38,Bulak Ringin - Kampung Rambutan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.39,Kalimalang - Duren Sawit,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.40,Harapan Baru - Pulo Gebang via Rawa Kuning,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.41,Kampung Melayu - Pulo Gadung,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.42,Kampung Melayu - Pondok Kelapa,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.43B,Tongtek - Tebet Eco Park (TEP) - Cililitan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.43C,Sarana Jaya - Tebet Eco Park (TEP) - Stasiun Cawang,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.44,Andara - Stasiun Universitas Pancasila,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.45,Lebak Bulus - Ragunan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.46,Pasar Minggu - Jagakarsa,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.47,Pasar Minggu - Ciganjur via KB Ragunan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.48A,Stasiun Tebet - Rusun Karet Tengsin,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.48B,Stasiun Tebet - Kampung Melayu,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.49,Lebak Bulus - Cipulir,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.50,Kalideres - Puri Kembangan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.51,Taman Kota - Budi Luhur,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.52,Terminal Kalideres - Terminal Muara Angke,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.53,Grogol - Pos Pengumben via Slipi,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.54,Grogol - Benhil,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.56,Grogol - Srengseng,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.58,Cilincing - Rorotan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.59,Rawamangun - Tanah Merah,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.60,Kelapa Gading - Rusun Kemayoran,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.61,Cempaka Putih - Pulo Gadung via Kelapa Gading,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.64,Lenteng Agung - Aseli,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.71,Kampung Rambutan - Pinang Ranti,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.72,Kampung Rambutan - Pasar Rebo via Poncol,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.73,Jambore Cibubur - Pasar Rebo,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.74,Terminal Rawamangun - Cipinang Muara,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.75,Cililitan - Kp. Pulo,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.77,Tanjung Priok - Jembatan Item,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.80,Rawa Buaya - Rawa Kompeni,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.84,Terminal Kampung Melayu - Kapin Raya,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.85,Bintara - Cipinang Indah,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.86,Term. Rawamangun - Term. Manggarai,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.88,Terminal Tanjung Priok - Ancol Barat,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JAK.99,Term. Pulo Gadung - Lampiri,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+JIS3,Harmoni - Jakarta International Stadium,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+L13E,Puri Beta - Kuningan (Express),data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M1,Blok M - Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M10,PGC 2 - Tanjung Priok,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M11,Pulo Gebang - Pulo Gadung 2,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M12,Sunter Boulevard Barat - Penjaringan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M13,Puri Beta 2 - Tendean,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M1H,Tanah Abang - St. Gondangdia,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M2,Pulo Gadung - Monas,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M3,Kalideres - Bundaran HI via Veteran,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M4,Pulo Gadung 2 - Dukuh Atas 2,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M5,Matraman Baru - Ancol,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M6,Ragunan - MH Thamrin,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M7,Kampung Rambutan - Monas,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M7B,BKN - Blok M,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M8,Lebak Bulus - Pasar Baru,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+M9,Pinang Ranti - Pluit,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+R1A,Pantai Maju - Kota,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+S11,BSD - Jelambar,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+S12,BSD Serpong - Fatmawati,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+S21,Ciputat - CSW,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+S22,Ciputat - Kampung Rambutan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+S31,Bintaro - Fatmawati,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+T11,Poris Plawad - Bundaran Senayan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source
+T21,Palem Semi - Bundaran Senayan,data/raw/transjakarta.csv:corridorName,source_provided_unverified,historical_source

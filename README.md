@@ -129,16 +129,116 @@ content was backed up outside the project before that update.
 
 ## Current Development Status
 
-- Workspace organized.
-- Raw, preliminary aggregation, audit, and notebook preserved.
-- Modular preprocessing implementation initialized.
-- Training and evaluation files are placeholders only.
-- No model has been trained and no metrics have been invented.
+- Raw data, validated preprocessing outputs, audit, notebook, EDA reports, and
+  figures are preserved.
+- `src/train.py` compares a baseline, Linear Regression, and Random Forest using
+  a chronological 80/20 split.
+- `ml_service/` contains the trained model, measured evaluation artifacts, and
+  FastAPI inference endpoints.
+- `laravel_app/` contains the integrated dashboard, predictions, analytics,
+  history, and SUS workflows.
+- The Docker Compose stack and setup instructions are in
+  [DOCKER_SETUP.md](DOCKER_SETUP.md).
 
 ## Known Limitations
 
 - Missing hourly records may represent no transactions or unrecorded data.
 - This dataset measures tap-in transaction demand, not actual bus occupancy.
 - The available period is one month, April 2023.
-- The code is an initial pipeline and has not yet been used for model
-  benchmarking.
+- The chronological holdout R² is modest; predictions should be treated as
+  estimates and not generalized beyond the available data without further
+  validation.
+
+## Integrated Application
+
+The repository now includes:
+- `ml_service/`: FastAPI inference API and trained model artifacts.
+- `laravel_app/`: Laravel dashboard, prediction, analytics, historical data, and SUS modules.
+- `src/train.py`: chronological model benchmarking.
+- `src/evaluate.py`: saved evaluation artifact reader.
+
+For the full Docker development environment, follow [DOCKER_SETUP.md](DOCKER_SETUP.md).
+It runs Laravel, Nginx, MySQL, FastAPI, and Vite with `docker compose up -d`.
+
+For a temporary classroom HTTPS demo, follow
+[PRESENTATION_SETUP.md](PRESENTATION_SETUP.md). It starts an isolated Cloudflare
+Quick Tunnel profile that targets Nginx only. FastAPI and MySQL remain on the
+private Docker network and are not published to the host or internet.
+
+### Start the services
+
+```powershell
+docker compose up -d
+```
+
+Open `http://localhost:8080`. Docker runs Laravel, MySQL, FastAPI, Nginx, and
+Vite; no host-installed application runtimes are needed. See
+[DOCKER_SETUP.md](DOCKER_SETUP.md) for first-time setup, migrations, tests, and
+troubleshooting.
+
+### Dashboard and route data
+
+- Historical analytics use all 93,212 observed hourly groups (182,520 recorded
+  tap-ins), not only the 11,194 model-ready rows. Missing groups are not
+  interpreted as zero demand.
+- The route directory searches 221 source route IDs and supports route/date
+  filters. Transport-mode filtering remains disabled until the source provides
+  a verifiable mode.
+- Route labels retain the source `corridorName` and are marked
+  source-provided/unverified. Displayed tap-in/tap-out points are observed
+  transaction endpoints, not a complete or verified stop sequence. The
+  reference generator emits route and aggregated stop fields only; it does not
+  copy payment-card IDs, passenger names, or transaction IDs:
+
+  ```powershell
+  python src/build_route_reference.py
+  ```
+
+- The Harapan Indah–Pulo Gadung journey planner is a visibly labeled demo.
+  Simulated stop names and duration are isolated from the real prediction
+  service. Its demand context is a descriptive historical hourly average, not
+  a route-specific or real-time forecast.
+
+### Smart Nearby Transit
+
+Open `http://localhost:8080/smart-nearby-transit` to find nearby source-observed
+stops. The page asks for browser location only after the user presses **Gunakan
+Lokasi Saya**. GPS coordinates remain in browser memory and are not sent
+to Laravel or stored in MySQL. Manual map selection and the clearly labelled
+**Coba Demo: Harapan Indah, Bekasi** option are available without GPS; the demo
+position is anchored at the source stop `Kota Harapan Indah 1` and is never
+identified as a user's actual location.
+
+The route-reference generator adds source-reported coordinates from the raw
+tap-in/tap-out stop-coordinate fields to the existing aggregated stop export.
+The imported 5,839 unique route-associated stop IDs have internally consistent
+coordinates in the inspected source, but these are not independently verified
+GTFS coordinates. Route codes are shown as observed associations, and a
+transport mode is shown only when its metadata is verified. Haversine distances
+are calculated in the browser; selectable search radii are 500 m, 1 km, 2 km,
+and 5 km. OpenStreetMap tile requests disclose the visible map area to that
+provider.
+
+Demand context is route- and direction-level only. For routes supported by the
+existing FastAPI model, the page uses its route/date/hour/direction prediction
+for recorded tap-in transactions per hour. Unsupported routes use the
+historical route/direction/hour average from
+`data/processed/transjakarta_hourly_observed.csv`. The Low/Moderate/High bands
+use the existing historical tercile thresholds (Permintaan Rendah/Sedang/Tinggi);
+alternative hours compare
+observed hourly averages. Neither the estimate nor recommendation represents
+live passenger counts, stop-level demand, vehicle occupancy, or live vehicle
+positions. The available historical data covers April 2023.
+
+## Documentation map
+
+- [Project status](PROJECT_STATUS.md)
+- [Model documentation](MODEL_DOCUMENTATION.md)
+- [System architecture](SYSTEM_ARCHITECTURE.md)
+- [Testing report and final QA audit](TESTING_REPORT.md)
+- [Docker setup](DOCKER_SETUP.md)
+- [API documentation](API_DOCUMENTATION.md)
+- [SUS evaluation](SUS_EVALUATION.md)
+- [Exploratory data analysis](reports/eda_findings.md)
+- [Temporal feature audit](reports/m2_temporal_audit.md)
+- [Targeted EDA validation](reports/m3_1_validation.md)

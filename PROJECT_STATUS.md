@@ -38,6 +38,155 @@
 - Existing prediction and SUS workflows remain separate from the route/demo
   information.
 
+## Step-by-Step Penggunaan Artificial Intelligence
+
+Bagian ini menjelaskan alur penggunaan fitur Artificial Intelligence pada
+aplikasi prototipe TransJakarta Demand Intelligence. Alur berikut merupakan
+workflow yang sebenarnya, bukan mockup, dan didasarkan pada halaman Prediksi
+serta halaman Transit Terdekat Pintar yang tersedia dalam sistem.
+
+### 1. Membuka aplikasi dan masuk ke Dasbor
+
+Pengguna membuka aplikasi melalui alamat prototipe, misalnya
+`http://localhost:8080` pada lingkungan Docker lokal atau URL HTTPS Quick
+Tunnel yang sah pada lingkungan presentasi. Halaman awal menampilkan dasbor
+transaksi tap-in historis April 2023. Menu navigasi kemudian digunakan untuk
+membuka fitur Prediksi atau Transit Terdekat Pintar.
+
+**Gambar 1. Tampilan awal aplikasi dan navigasi utama.**
+
+![Gambar 1. Tampilan awal aplikasi dan navigasi utama](reports/figures/01-buka-aplikasi-dan-dasbor.png)
+
+Penjelasan: Gambar 1 menunjukkan halaman awal aplikasi beserta menu menuju
+fungsi prediksi. Dasbor menyampaikan bahwa data yang ditampilkan merupakan
+transaksi tap-in historis, bukan okupansi atau kondisi kendaraan secara
+langsung.
+
+### 2. Mengakses halaman AI Prediction
+
+Pada menu atas, pengguna memilih **Prediksi**. Sistem membuka halaman
+**Prediksi Permintaan Penumpang** dan memuat daftar rute yang tersedia dari
+FastAPI. Informasi model pada bagian bawah form menyatakan model aktif serta
+mengingatkan bahwa hasil menggunakan data historis April 2023.
+
+**Gambar 2. Halaman AI Prediction atau Prediksi Permintaan Penumpang.**
+
+![Gambar 2. Halaman AI Prediction atau Prediksi Permintaan Penumpang](reports/figures/02-halaman-ai-prediction.png)
+
+Penjelasan: Gambar 2 memperlihatkan form prediksi dan informasi batas
+interpretasi. Ketersediaan rute pada pilihan berasal dari layanan model, bukan
+daftar rute buatan manual.
+
+### 3. Memilih parameter prediksi
+
+Pengguna memilih parameter berikut pada form:
+
+1. **Rute**, dari daftar rute yang didukung model.
+2. **Arah**, yaitu nilai `0` atau `1` sesuai data sumber.
+3. **Tanggal**, dengan nilai historis yang sesuai atau tanggal yang akan
+   diperlakukan sebagai input uji.
+4. **Jam**, dalam rentang `0:00` sampai `23:00`.
+
+Tanggal dan jam dihitung menjadi fitur `day_of_week` dan `is_weekend`. Fitur
+lag tidak ditampilkan sebagai input utama pada antarmuka; nilai `lag_1`,
+`lag_24`, dan `rolling_3` dapat diturunkan dari riwayat ketika tidak diberikan.
+
+**Gambar 3. Parameter prediksi yang dipilih pada form.**
+
+![Gambar 3. Parameter prediksi yang dipilih pada form](reports/figures/03-pilih-parameter-prediksi.png)
+
+Penjelasan: Gambar 3 memperlihatkan parameter yang menjadi masukan pengguna.
+Pengguna sebaiknya mencatat parameter ini agar hasil prediksi dapat ditinjau
+kembali dan dibandingkan secara transparan.
+
+### 4. Menjalankan prediksi
+
+Pengguna menekan tombol **Prediksi**. Permintaan diproses oleh Laravel kemudian
+dikirim ke layanan FastAPI melalui `POST /predict`. Sistem menolak input yang
+tidak memenuhi validasi, misalnya arah di luar `0` atau `1`, jam di luar rentang
+0--23, rute kosong, atau format tanggal tidak valid.
+
+**Gambar 4. Keadaan eksekusi prediksi sebelum hasil diterima.**
+
+![Gambar 4. Keadaan eksekusi prediksi sebelum hasil diterima](reports/figures/04-eksekusi-prediksi.png)
+
+Penjelasan: Gambar 4 mendokumentasikan proses eksekusi dari form. Pada tahap
+ini, sistem melakukan validasi dan inferensi model; hasil tidak berasal dari
+angka acak atau mockup.
+
+### 5. Menampilkan hasil prediksi
+
+Jika permintaan berhasil, halaman menampilkan kembali form beserta kartu hasil
+yang berisi rute, nilai estimasi, satuan **transaksi tap-in/jam**, serta nama
+model. Kartu hasil juga menyatakan bahwa estimasi merupakan permintaan,
+bukan okupansi bus atau jumlah penumpang aktual.
+
+**Gambar 5. Hasil prediksi Linear Regression yang ditampilkan aplikasi.**
+
+![Gambar 5. Hasil prediksi Linear Regression yang ditampilkan aplikasi](reports/figures/05-hasil-prediksi.png)
+
+Penjelasan: Gambar 5 menunjukkan hasil aktual yang dikembalikan oleh model.
+Pada pengujian visual rute JAK.40, arah 1, tanggal 2023-04-25, dan jam 07:00,
+sistem menampilkan estimasi **1,93 transaksi tap-in/jam**.
+Nilai tersebut harus dibaca sebagai estimasi jumlah transaksi tap-in per jam
+pada tingkat rute dan arah yang dipilih. Nilai tidak boleh disebut sebagai
+jumlah penumpang aktual, jumlah orang yang menunggu, atau kepadatan kendaraan.
+
+### 6. Menafsirkan hasil secara akademis
+
+Model yang dipilih dalam pengujian chronological holdout adalah
+**Linear Regression** berdasarkan RMSE terendah dibanding baseline median dan
+Random Forest. Interpretasi hasil dibatasi pada data April 2023, rute, arah,
+jam, dan fitur historis yang tersedia. Fitur lag dan rolling digunakan sebagai
+ringkasan urutan waktu, sedangkan missing data tidak diperlakukan sebagai nol.
+
+**Gambar 6. Area hasil beserta batas interpretasi model.**
+
+![Gambar 6. Area hasil beserta batas interpretasi model](reports/figures/06-batas-interpretasi-prediksi.png)
+
+Penjelasan: Gambar 6 menegaskan batas penggunaan estimasi. Karena target model
+adalah `passenger_count` yang berasal dari jumlah transaksi tap-in tercatat,
+hasilnya tidak dapat disimpulkan sebagai okupansi bus atau jumlah penumpang
+nyata.
+
+### 7. Alur opsional Smart Nearby Transit
+
+Sebagai fitur pendukung, pengguna dapat memilih **Transit Terdekat Pintar**.
+Pengguna dapat memilih salah satu cara lokasi: menekan **Gunakan Lokasi Saya**,
+memilih posisi secara manual pada peta, atau mencoba lokasi demo
+**Harapan Indah, Bekasi**. Pengguna kemudian memilih radius pencarian,
+halte, rute, arah, dan jam.
+
+**Gambar 7. Pilihan lokasi pada Smart Nearby Transit.**
+
+![Gambar 7. Pilihan lokasi pada Smart Nearby Transit](reports/figures/07-smart-nearby-pilihan-lokasi.png)
+
+Penjelasan: Gambar 7 menunjukkan pilihan lokasi yang tersedia. Fungsi geolocation
+tetap bersifat sukarela dan koordinat browser tidak dikirim ke Laravel atau
+disimpan sebagai prediksi.
+
+**Gambar 8. Hasil halte terdekat dan ringkasan permintaan.**
+
+![Gambar 8. Hasil halte terdekat dan ringkasan permintaan](reports/figures/08-smart-nearby-hasil.png)
+
+Penjelasan: Gambar 8 memperlihatkan halte terdekat beserta estimasi atau rata-rata
+historis yang tersedia. Untuk rute yang didukung model, hasil berasal dari
+FastAPI. Untuk rute lain, sistem menampilkan rata-rata historis rute-arah-jam.
+Pada capture demo JAK.40 arah 1 pada pukul 07:00, aplikasi menampilkan estimasi
+**1,95 transaksi tap-in tercatat/jam**, bersama rata-rata historis
+**1,91 transaksi/jam** dari 22 kelompok data.
+Hasilnya tidak mewakili kepadatan halte, kendaraan, jumlah penumpang nyata,
+atau posisi kendaraan secara langsung.
+
+### Batasan penggunaan hasil Artificial Intelligence
+
+Model Linear Regression memperkirakan **transaksi tap-in tercatat per jam pada
+tingkat rute dan arah**, bukan okupansi kendaraan atau jumlah penumpang aktual.
+Dataset hanya mencakup April 2023, sehingga hasil tidak dapat dianggap sebagai
+prediksi operasional masa depan yang tervalidasi. Pengguna harus membaca
+hasil bersama konteks periode data, ketidakpastian model, dan ketersediaan
+observasi historis.
+
 ## Smart Nearby Transit
 
 - Added `/smart-nearby-transit` with a Leaflet/OpenStreetMap map, voluntary
@@ -81,6 +230,37 @@ Temporary classroom HTTPS access is prepared through an optional Cloudflare
 Quick Tunnel Compose profile. FastAPI and MySQL remain private; the tunnel
 targets Nginx only. The URL is temporary and the host laptop must remain
 powered on and connected. See [PRESENTATION_SETUP.md](PRESENTATION_SETUP.md).
+
+## Checklist tangkapan layar laporan
+
+Sebelum laporan final diterbitkan, ambil tangkapan layar nyata dari aplikasi
+yang sedang berjalan dengan resolusi desktop yang konsisten. Sembunyikan alamat
+administrasi, kredensial, parameter rahasia, dan informasi pribadi pada seluruh
+gambar.
+
+- [x] `01-buka-aplikasi-dan-dasbor.png`: halaman awal dan navigasi utama.
+- [x] `02-halaman-ai-prediction.png`: halaman `/predict` beserta form lengkap.
+- [x] `03-pilih-parameter-prediksi.png`: rute, arah, tanggal, dan jam dipilih
+  tetapi hasil belum dijalankan.
+- [x] `04-eksekusi-prediksi.png`: keadaan sebelum eksekusi pada aplikasi yang
+  benar-benar berjalan.
+- [x] `05-hasil-prediksi.png`: kartu hasil aktual beserta nama model dan satuan
+  `transaksi tap-in/jam`.
+- [x] `06-batas-interpretasi-prediksi.png`: crop kartu hasil yang menyertakan
+  peringatan bahwa estimasi bukan okupansi atau jumlah penumpang aktual.
+- [x] `07-smart-nearby-pilihan-lokasi.png`: mode demo yang diberi label atau
+  pilihan lokasi manual yang jelas, tanpa lokasi pribadi.
+- [x] `08-smart-nearby-hasil.png`: halte terdekat, rute, arah, jam, dan ringkasan
+  permintaan yang benar-benar ditampilkan.
+- [ ] Pastikan waktu pengambilan gambar berjalan setelah Docker, MySQL,
+  Laravel, Nginx, FastAPI, dan Vite sehat.
+- [ ] Pastikan halaman tidak menampilkan data pribadi atau kredensial
+  administrator.
+- [ ] Pastikan tidak ada hasil buatan dalam Gambar 5 dan Gambar 8.
+- [ ] Verifikasi nama model pada screenshot sama dengan nama yang dikembalikan
+  aplikasi.
+- [ ] Verifikasi satuan dan pembatasan interpretasi terlihat jelas pada gambar
+  hasil.
 
 ## Final QA audit (2026-12-21)
 

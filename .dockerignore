@@ -12,8 +12,10 @@ __pycache__
 data/raw
 data/processed/*
 !data/processed/transjakarta_model_ready.csv
+!data/processed/transjakarta_hourly_observed.csv
 reports/figures
 notebooks
 *.ipynb
 *.log
 *.tmp
+!laravel_app/public/build

@@ -77,17 +77,19 @@ class SusController extends Controller
     public function authenticate(Request $request)
     {
         $request->validate(['password' => 'required|string']);
-        $configured = env('SUS_ADMIN_PASSWORD', 'change-me');
-        if (!hash_equals($configured, $request->input('password'))) {
+        $passwordHash = config('sus.admin_password_hash');
+        if (!is_string($passwordHash) || $passwordHash === '' || !Hash::check($request->string('password')->toString(), $passwordHash)) {
             return back()->withErrors(['password' => 'Password tidak valid.'])->withInput();
         }
+        $request->session()->regenerate();
         $request->session()->put('sus_admin_authenticated', true);
         return redirect()->route('sus.results');
     }
 
     public function logout(Request $request)
     {
-        $request->session()->forget('sus_admin_authenticated');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect()->route('sus.login');
     }
 

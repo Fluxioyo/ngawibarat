@@ -1,9 +1,10 @@
 # Docker Setup
 
-The local Compose stack runs Laravel 13/PHP-FPM, Nginx, MySQL 8.4, the trained
-FastAPI model service, and the Laravel Vite development server. Application
-code is mounted for live edits; Composer/npm dependencies are installed into
-images and kept in named volumes.
+The development Compose stack runs Laravel 13/PHP-FPM, Nginx, MySQL 8.4, the
+trained FastAPI model service, and the Laravel Vite development server.
+Application code is mounted for live edits only through
+`docker-compose.override.yml`. Production Compose uses
+`docker-compose.production.yml`, immutable images, and does not publish Vite.
 
 ## Prerequisites
 
@@ -99,12 +100,44 @@ student-facing checklist and troubleshooting runbook.
 ## Subsequent startup and shutdown
 
 ```powershell
-docker compose up -d
-docker compose down
+docker compose --env-file .env.docker up -d --build
+docker compose --env-file .env.docker down
 ```
 
 `docker compose down` stops and removes containers but preserves MySQL and
 other named volumes.
+
+Development configuration is loaded explicitly with `--env-file .env.docker`.
+This command includes `docker-compose.override.yml`, which adds host port 8080,
+host port 5173 for Vite, source bind mounts, and
+`SESSION_SECURE_COOKIE=false`.
+
+Validate development interpolation only:
+
+```powershell
+docker compose --env-file .env.docker config
+```
+
+## Production Compose
+
+Production must be rendered and started with both Compose files and a populated
+secret environment file:
+
+```powershell
+docker compose --env-file .env.production `
+  -f docker-compose.yml `
+  -f docker-compose.production.yml config
+
+docker compose --env-file .env.production `
+  -f docker-compose.yml `
+  -f docker-compose.production.yml up -d --build
+```
+
+The production override requires `APP_KEY`, the canonical `APP_URL`,
+`MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, and `SUS_ADMIN_PASSWORD_HASH`.
+It enables secure cookies by default and removes host port mappings. Coolify
+can route the internal Nginx container port 80 through its Traefik network
+without publishing port 8080 or 5173.
 
 ## Useful commands
 

@@ -1,0 +1,52 @@
+services:
+  nginx:
+    ports:
+      - "8080:80"
+    volumes:
+      - ./laravel_app:/var/www/html:ro
+      - ./laravel_app/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  laravel_app:
+    environment:
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-replace-with-local-development-password}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-replace-with-local-development-password}
+      SUS_ADMIN_PASSWORD_HASH: ${SUS_ADMIN_PASSWORD_HASH:-}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-replace-with-local-internal-token}
+      SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
+      SESSION_HTTP_ONLY: ${SESSION_HTTP_ONLY:-true}
+      SESSION_SAME_SITE: ${SESSION_SAME_SITE:-lax}
+    volumes:
+      - ./laravel_app:/var/www/html
+      - ./data/processed:/var/www/data/processed:ro
+      - ./data/reference:/var/www/data/reference:ro
+      - laravel_vendor:/var/www/html/vendor
+      - laravel_storage:/var/www/html/storage
+      - laravel_bootstrap_cache:/var/www/html/bootstrap/cache
+
+  mysql:
+    environment:
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-replace-with-local-development-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-replace-with-local-development-root-password}
+
+  ml_service:
+    environment:
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-replace-with-local-internal-token}
+
+  frontend:
+    build:
+      context: ./laravel_app
+      dockerfile: Dockerfile.frontend
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./laravel_app:/app
+      - frontend_node_modules:/app/node_modules
+    networks:
+      - backend
+
+volumes:
+  laravel_vendor:
+  frontend_node_modules:

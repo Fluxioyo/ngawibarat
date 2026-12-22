@@ -1,0 +1,26 @@
+services:
+  nginx:
+    ports: []
+
+  laravel_app:
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:?Set APP_KEY in the production secret store}
+      APP_URL: ${APP_URL:?Set APP_URL to the canonical HTTPS domain}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in the production secret store}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?Set AI_SERVICE_TOKEN in the production secret store}
+      SUS_ADMIN_PASSWORD_HASH: ${SUS_ADMIN_PASSWORD_HASH:?Set SUS_ADMIN_PASSWORD_HASH in the production secret store}
+      SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-true}
+      SESSION_HTTP_ONLY: ${SESSION_HTTP_ONLY:-true}
+      SESSION_SAME_SITE: ${SESSION_SAME_SITE:-lax}
+
+  mysql:
+    environment:
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in the production secret store}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in the production secret store}
+
+  ml_service:
+    environment:
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?Set AI_SERVICE_TOKEN in the production secret store}

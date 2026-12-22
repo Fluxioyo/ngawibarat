@@ -14,6 +14,9 @@ class PredictionService
         try {
             $response = Http::timeout((int) env('AI_SERVICE_TIMEOUT', 10))
                 ->acceptJson()
+                ->withHeaders([
+                    'X-AI-Service-Token' => (string) env('AI_SERVICE_TOKEN', ''),
+                ])
                 ->post($baseUrl . '/predict', $payload);
         } catch (\Throwable $exception) {
             throw new RuntimeException('AI service is unavailable.');
@@ -30,7 +33,11 @@ class PredictionService
     public function routes(): array
     {
         $baseUrl = rtrim(env('AI_SERVICE_URL', 'http://127.0.0.1:8000'), '/');
-        $response = Http::timeout(10)->get($baseUrl . '/routes');
+        $response = Http::timeout(10)
+            ->withHeaders([
+                'X-AI-Service-Token' => (string) env('AI_SERVICE_TOKEN', ''),
+            ])
+            ->get($baseUrl . '/routes');
         if (!$response->successful()) {
             return [];
         }
@@ -40,7 +47,11 @@ class PredictionService
     public function modelInfo(): array
     {
         $baseUrl = rtrim(env('AI_SERVICE_URL', 'http://127.0.0.1:8000'), '/');
-        $response = Http::timeout(10)->get($baseUrl . '/model-info');
+        $response = Http::timeout(10)
+            ->withHeaders([
+                'X-AI-Service-Token' => (string) env('AI_SERVICE_TOKEN', ''),
+            ])
+            ->get($baseUrl . '/model-info');
         return $response->successful() ? $response->json() : [];
     }
 }

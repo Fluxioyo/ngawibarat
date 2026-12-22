@@ -1,0 +1,156 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: laravel_app/Dockerfile.nginx
+    image: ngawibarat-nginx:local
+    expose:
+      - "80"
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      laravel_app:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - edge
+      - backend
+      - coolify
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+
+  laravel_app:
+    build:
+      context: .
+      dockerfile: laravel_app/Dockerfile
+    environment:
+      APP_NAME: ${APP_NAME:-TransJakarta Demand Intelligence}
+      APP_ENV: production
+      APP_KEY: ${APP_KEY:?Set APP_KEY}
+      APP_DEBUG: "false"
+      APP_URL: ${APP_URL:?Set APP_URL}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: ${MYSQL_DATABASE:-transjakarta}
+      DB_USERNAME: ${MYSQL_USER:-transjakarta}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      AI_SERVICE_URL: http://ml_service:8000
+      AI_SERVICE_TIMEOUT: ${AI_SERVICE_TIMEOUT:-10}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?Set AI_SERVICE_TOKEN}
+      SUS_ADMIN_PASSWORD_HASH: ${SUS_ADMIN_PASSWORD_HASH:?Set SUS_ADMIN_PASSWORD_HASH}
+      SESSION_DRIVER: ${SESSION_DRIVER:-database}
+      SESSION_SECURE_COOKIE: "true"
+      SESSION_HTTP_ONLY: "true"
+      SESSION_SAME_SITE: lax
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+    expose:
+      - "9000"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ml_service:
+        condition: service_healthy
+    volumes:
+      - laravel_storage:/var/www/html/storage
+      - laravel_bootstrap_cache:/var/www/html/bootstrap/cache
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(extension_loaded('pdo_mysql') ? 0 : 1);"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - backend
+      - data
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 512M
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-transjakarta}
+      MYSQL_USER: ${MYSQL_USER:-transjakarta}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks:
+      - data
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 768M
+
+  ml_service:
+    build:
+      context: .
+      dockerfile: ml_service/Dockerfile
+    expose:
+      - "8000"
+    environment:
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?Set AI_SERVICE_TOKEN}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 512M
+
+networks:
+  edge:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
+  data:
+    driver: bridge
+    internal: true
+  coolify:
+    external: true
+    name: coolify
+
+volumes:
+  mysql_data:
+  laravel_storage:
+  laravel_bootstrap_cache:

@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
+	$middleware->append(\App\Http\Middleware\DynamicPublicUrlMiddleware::class);
         $middleware->alias([
             'sus.admin' => \App\Http\Middleware\SusAdminMiddleware::class,
         ]);

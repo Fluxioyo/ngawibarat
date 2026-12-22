@@ -26,6 +26,8 @@ models/*.bin
 # Raw data is intentionally excluded from public Git history.
 data/raw/*.csv
 data/processed/*.csv
+!data/processed/transjakarta_model_ready.csv
+!data/processed/transjakarta_hourly_observed.csv
 
 # Local Docker credentials and overrides
 .env.docker

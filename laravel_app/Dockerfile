@@ -35,7 +35,7 @@ COPY data/processed/transjakarta_hourly_observed.csv /var/www/data/processed/tra
 COPY --from=assets /app/public/build /var/www/html/public/build
 COPY laravel_app/docker/entrypoint.sh /usr/local/bin/laravel-entrypoint
 RUN chmod +x /usr/local/bin/laravel-entrypoint \
-    && composer install --no-interaction --prefer-dist --optimize-autoloader \
+    && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
     && mkdir -p storage/framework/cache/data storage/framework/sessions \
         storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache
